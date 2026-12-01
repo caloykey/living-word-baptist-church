@@ -74,7 +74,10 @@
     .card .time{font-weight:600;color:#54654c;font-size:.91rem;margin-top:.45rem}.card p,.info p,.min-card p{color:var(--muted)}
     .card p{font-size:.97rem;margin-top:.65rem}
     .location{border-block:1px solid var(--line);margin-top:1.4rem;padding:1rem .15rem;gap:1rem}.location address{font-style:normal;flex:1;font-size:.96rem}.visit-link{gap:.45rem;font-weight:650;font-size:.9rem}
-    .stream{margin-top:1rem;font-size:.9rem;color:var(--muted)}
+    .watch-link{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.45rem .35rem;color:#fff7e7;font-weight:600}
+    .watch-link:hover{color:#eaca8e}
+    .stream{margin-top:1.4rem;padding:1.2rem 1.4rem;background:var(--pale);border-radius:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    .stream p{margin:.25rem 0 0;color:var(--muted)}
     .faith{background:#263c33;color:#f8f6eb}.faith .eyebrow{color:#d7c18e}
     .split{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,7vw,7rem)}
     .lead{font:1.35rem/1.55 var(--serif);margin-top:1.4rem}.faith p,.faith blockquote{color:#e2e6db}
@@ -99,6 +102,7 @@
       .cards,.split{grid-template-columns:1fr}.card{padding:1.25rem}.location{align-items:flex-start;flex-wrap:wrap}.location address{flex-basis:70%}.location .visit-link{margin-left:2.3rem}
       .split{gap:2rem}.footrow{align-items:flex-start;gap:1.1rem;flex-direction:column}.formpair{grid-template-columns:1fr}
     }
+    @media(max-width:760px){html:not(.js) header{position:static}.js .links.shown{max-height:calc(100dvh - 65px);overflow-y:auto}}
     @media(max-width:440px){.min-grid{grid-template-columns:1fr}.min-card,.min-card:first-child{border:0;padding:1.2rem 0}.min-card+.min-card{border-top:1px solid var(--line)}.hero-inner{min-height:490px}.intro{font-size:1rem}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   </style>
@@ -125,7 +129,9 @@
         <div class="eyebrow">Living Word Baptist Church</div>
         <h1 id="hero-title">Rooted in Scripture.<br><em>Growing in Grace.</em></h1>
         <p class="intro">Join us in Greater Lagro for worship, prayer, and fellowship. Whether it’s your first Sunday or your fiftieth, there’s a place for you here.</p>
-        <div class="actions"><a class="button gold" href="#visit"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Plan a Visit</a><a class="button outline" href="#services"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Service Times</a></div>
+        <div class="actions"><a class="button gold" href="#visit"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Plan a Visit</a><a class="button outline" href="#services"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Service Times</a>
+          <a class="watch-link" href="https://www.facebook.com/lwbc.lagro"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>Join online</a>
+        </div>
         <div class="hero-bottom"><button type="button" id="video-toggle" class="video-toggle" hidden>Play background video</button><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Greater Lagro, Quezon City</div>
       </div>
     </section>
@@ -137,7 +143,10 @@
         <article class="card"><div class="iconbox"><svg class="icon" aria-hidden="true"><use href="#icon-hands"></use></svg></div><h3>Midweek Prayer</h3><span class="time" data-field="prayer">Midweek · Ask us for the schedule</span><p>Bring a prayer request or join us in praying for our church and neighbors.</p></article>
       </div>
       <div class="location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg><address data-field="address">Blk 51 Lot 1, Pantomina Mayor St., Greater Lagro, Novaliches, Quezon City</address><a id="maps" class="visit-link" href="https://www.google.com/maps/search/?api=1&amp;query=Living+Word+Baptist+Church+Greater+Lagro">Open Google Maps <svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg></a></div>
-      <p class="stream">Joining online? <a href="https://www.facebook.com/lwbc.lagro">Check Facebook for the latest service announcements.</a></p>
+      <aside class="stream" aria-labelledby="online-title">
+        <div><h3 id="online-title">Worship online</h3><p>Join our service on Facebook. You’ll find the broadcast and schedule updates on our church page.</p></div>
+        <a class="button dark" href="https://www.facebook.com/lwbc.lagro">Watch on Facebook</a>
+      </aside>
     </div></section>
     <section class="section faith" id="about"><div class="wrap split">
       <div><div class="eyebrow">About our church</div><h2>What we believe</h2><p class="lead">We’re a Baptist church in Greater Lagro. We gather around an open Bible and a shared faith in Jesus Christ.</p><blockquote>“But the word of the Lord endureth for ever.”<cite>1 Peter 1:25 · KJV</cite></blockquote></div>
@@ -163,9 +172,9 @@
     <section class="section contact" id="contact"><div class="wrap split">
       <div><div class="eyebrow">Contact</div><h2>Get in touch</h2><p>Have a question about visiting, the orchestra, or a prayer meeting? We’d love to hear from you.</p>
       <address><a href="https://www.facebook.com/lwbc.lagro"><svg class="icon" aria-hidden="true"><use href="#icon-message"></use></svg> Living Word on Facebook</a>
-      <div id="phone-row"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> <span>Phone inquiries via Facebook</span></div><div id="email-row"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg> <span>Email inquiries via Facebook</span></div></address></div>
+      <div id="phone-row" hidden><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> <span></span></div><div id="email-row" hidden><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg> <span></span></div></address></div>
       <div><form id="contact-form" hidden>
-        <div class="formpair"><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label><label>Your email<input type="email" name="email" autocomplete="email" required maxlength="200"></label></div>
+        <div class="formpair"><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label><label>Your email (optional)<input type="email" name="email" autocomplete="email" maxlength="200"></label></div>
         <label>Message<textarea name="message" required maxlength="1800"></textarea></label>
         <p class="help" id="form-help">Prepare a message, then copy it into the church’s Facebook chat.</p><button class="button dark" type="submit">Prepare message</button>
       </form><div id="draft" hidden><label>Your message draft<textarea id="draft-text" readonly></textarea></label><div class="actions"><button class="button dark" type="button" id="copy">Copy message</button><a class="visit-link" href="https://www.facebook.com/lwbc.lagro">Open Facebook</a><a class="visit-link" id="mail-draft" hidden>Open email app</a></div></div><p id="status" class="status" role="status"></p><noscript><a href="https://www.facebook.com/lwbc.lagro">Message the church on Facebook</a></noscript></div>
@@ -207,7 +216,14 @@
     }
     menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('shown')));
     nav.addEventListener('click', event => {
-      if (event.target.closest('a')) setMenu(false);
+      const link = event.target.closest('a');
+      if (!link || !nav.classList.contains('shown')) return;
+      setMenu(false);
+      const destination = document.getElementById(link.hash.slice(1));
+      if (destination) {
+        destination.setAttribute('tabindex', '-1');
+        destination.focus({ preventScroll: true });
+      }
     });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && nav.classList.contains('shown')) {
@@ -236,7 +252,9 @@
       const link = document.createElement('a');
       link.textContent = value;
       link.href = href;
-      document.querySelector('#' + rowId + ' span').replaceWith(link);
+      const row = document.getElementById(rowId);
+      row.querySelector('span').replaceWith(link);
+      row.hidden = false;
     }
     setContact('email-row', email, 'mailto:' + email);
     setContact('phone-row', phone, 'tel:' + phone.replace(/[^\d+]/g, ''));
@@ -256,10 +274,12 @@
         status.textContent = 'Please enter your name and a message.';
         return;
       }
-      draftText.value = message + '\n\n' + name + '\nReply to ' + fields.get('email').trim();
+      const replyTo = fields.get('email').trim();
+      draftText.value = message + '\n\n' + name;
+      if (replyTo) draftText.value += '\nReply to ' + replyTo;
       const emailLink = document.getElementById('mail-draft');
       if (email) {
-        emailLink.href = 'mailto:' + encodeURIComponent(email) + '?subject=Inquiry%20for%20Living%20Word&body=' + encodeURIComponent(draftText.value);
+        emailLink.href = 'mailto:' + email + '?subject=Inquiry%20for%20Living%20Word&body=' + encodeURIComponent(draftText.value);
         emailLink.hidden = false;
       }
       draft.hidden = false;

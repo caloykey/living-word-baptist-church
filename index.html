@@ -81,5 +81,39 @@
       </div>
     </section>
   </main>
+  <script>
+    document.documentElement.classList.add('js');
+    // Keep navigation operable by touch and keyboard.
+    const menuButton = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('navigation');
+    function setMenu(open) {
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      nav.classList.toggle('shown', open);
+    }
+    menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('shown')));
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && nav.classList.contains('shown')) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+    matchMedia('(min-width:761px)').addEventListener('change', () => setMenu(false));
+    const sectionLinks = [...nav.querySelectorAll('a')];
+    function markSection() {
+      const current = [...document.querySelectorAll('main > section')].reverse()
+        .find(section => section.getBoundingClientRect().top <= innerHeight * .35);
+      sectionLinks.forEach(link => {
+        if (current && link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    markSection();
+    window.addEventListener('scroll', markSection, { passive: true });
+
+  </script>
 </body>
 </html>

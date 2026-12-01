@@ -84,6 +84,7 @@
     summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:1.35rem;font-weight:400}
     details[open]>summary:after{content:"−"}details p{margin:0 0 1.1rem;line-height:1.65}.faith details{border-color:#58685b}.faith summary{font-family:var(--serif);font-size:1.4rem;font-weight:400}
     .min-grid{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}.min-card{padding:1.5rem 1.25rem;border-left:1px solid var(--line)}.min-card:first-child{border-left:0;padding-left:0}.min-card>.icon{color:#677751;width:28px;height:28px;margin-bottom:1rem}.min-card h3{margin-bottom:.65rem}
+    .visit{background:#edf0e6}.visit h2,.contact h2{margin-bottom:1.2rem}.visit details{border-color:#c7cfbf}
     footer{background:#20342d;color:#efeee4;padding:2.3rem 0 1.25rem}.footrow{justify-content:space-between;gap:2rem;flex-wrap:wrap}
     .foot-schedule{display:grid;gap:.15rem;font-size:.87rem;color:#e1e4d9}.fine{margin-top:1.6rem;padding-top:1rem;border-top:1px solid #546258;color:#e1e4d9;font-size:.82rem}
     @media(max-width:900px){.bar{gap:.65rem}.links{gap:.85rem}.links a{font-size:.88rem}.head-visit{padding-inline:.85rem}.min-grid{grid-template-columns:1fr 1fr}.min-card:nth-child(3){border-left:0;padding-left:0}.min-card:nth-child(n+3){border-top:1px solid var(--line)}}
@@ -110,8 +111,8 @@
   <header><div class="wrap bar">
     <a class="brand" href="#home" aria-label="Living Word Baptist Church home"><span class="seal"></span><span class="wordmark">Living Word<small>Baptist Church</small></span></a>
     <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg></button>
-    <nav class="links" id="navigation" aria-label="Main navigation"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#ministries">Ministries</a></nav>
-    
+    <nav class="links" id="navigation" aria-label="Main navigation"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#ministries">Ministries</a><a class="mobile-visit" href="#visit">Plan a Visit</a></nav>
+    <a class="button dark head-visit" href="#visit">Plan a Visit</a>
   </div></header>
   <main id="main">
     <section id="home" class="hero" aria-labelledby="hero-title">
@@ -119,7 +120,7 @@
         <div class="eyebrow">Living Word Baptist Church</div>
         <h1 id="hero-title">Rooted in Scripture.<br><em>Growing in Grace.</em></h1>
         <p class="intro">Join us in Greater Lagro for worship, prayer, and fellowship. Whether it’s your first Sunday or your fiftieth, there’s a place for you here.</p>
-        <div class="actions"><a class="button outline" href="#services"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Service Times</a></div>
+        <div class="actions"><a class="button gold" href="#visit"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Plan a Visit</a><a class="button outline" href="#services"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Service Times</a></div>
         <div class="hero-bottom"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Greater Lagro, Quezon City</div>
       </div>
     </section>
@@ -147,6 +148,12 @@
         <article class="min-card"><svg class="icon" aria-hidden="true"><use href="#icon-people"></use></svg><h3>Fellowship</h3><p>Meet people in the congregation and find ways to encourage one another.</p></article>
         <article class="min-card"><svg class="icon" aria-hidden="true"><use href="#icon-globe"></use></svg><h3>Missions</h3><p>Get to know our missionary churches and the prayer needs they share.</p></article>
       </div>
+    </div></section>
+    <section class="section visit" id="visit"><div class="wrap split">
+      <div><div class="eyebrow">Plan your visit</div><h2>What to expect</h2><p>Coming for the first time? We’d love to help you find your way. If you have a question before Sunday, send us a message.</p></div>
+      <div><details open><summary>What should I wear?</summary><p data-field="attire">You’re welcome to visit. If you’d like to know what people usually wear on Sunday, ask us before you come.</p></details>
+      <details><summary>Where can I park?</summary><p data-field="parking">Message us before your visit for parking directions or help finding an accessible entrance.</p></details>
+      <details><summary>What about my children?</summary><p data-field="kids">Families are welcome. Share your children’s ages when you get in touch so we can tell you which activities are available on the day you visit.</p></details></div>
     </div></section>
   </main>
   <footer><div class="wrap"><div class="footrow"><a class="brand" href="#home"><span class="seal"></span><span class="wordmark">Living Word<small>Baptist Church</small></span></a>

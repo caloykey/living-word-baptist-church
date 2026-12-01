@@ -171,9 +171,9 @@
     <section class="section contact" id="contact"><div class="wrap split">
       <div><div class="eyebrow">Contact</div><h2>Get in touch</h2><p>Have a question about visiting, the orchestra, or a prayer meeting? We’d love to hear from you.</p>
       <address><a href="https://www.facebook.com/lwbc.lagro"><svg class="icon" aria-hidden="true"><use href="#icon-message"></use></svg> Living Word on Facebook</a>
-      <div id="phone-row"><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> <span>Phone inquiries via Facebook</span></div><div id="email-row"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg> <span>Email inquiries via Facebook</span></div></address></div>
+      <div id="phone-row" hidden><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg> <span></span></div><div id="email-row" hidden><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg> <span></span></div></address></div>
       <div><form id="contact-form" hidden>
-        <div class="formpair"><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label><label>Your email<input type="email" name="email" autocomplete="email" required maxlength="200"></label></div>
+        <div class="formpair"><label>Your name<input name="name" autocomplete="name" required maxlength="100"></label><label>Your email (optional)<input type="email" name="email" autocomplete="email" maxlength="200"></label></div>
         <label>Message<textarea name="message" required maxlength="1800"></textarea></label>
         <p class="help" id="form-help">Prepare a message, then copy it into the church’s Facebook chat.</p><button class="button dark" type="submit">Prepare message</button>
       </form><div id="draft" hidden><label>Your message draft<textarea id="draft-text" readonly></textarea></label><div class="actions"><button class="button dark" type="button" id="copy">Copy message</button><a class="visit-link" href="https://www.facebook.com/lwbc.lagro">Open Facebook</a><a class="visit-link" id="mail-draft" hidden>Open email app</a></div></div><p id="status" class="status" role="status"></p><noscript><a href="https://www.facebook.com/lwbc.lagro">Message the church on Facebook</a></noscript></div>
@@ -244,7 +244,9 @@
       const link = document.createElement('a');
       link.textContent = value;
       link.href = href;
-      document.querySelector('#' + rowId + ' span').replaceWith(link);
+      const row = document.getElementById(rowId);
+      row.querySelector('span').replaceWith(link);
+      row.hidden = false;
     }
     setContact('email-row', email, 'mailto:' + email);
     setContact('phone-row', phone, 'tel:' + phone.replace(/[^\d+]/g, ''));
@@ -264,10 +266,12 @@
         status.textContent = 'Please enter your name and a message.';
         return;
       }
-      draftText.value = message + '\n\n' + name + '\nReply to ' + fields.get('email').trim();
+      const replyTo = fields.get('email').trim();
+      draftText.value = message + '\n\n' + name;
+      if (replyTo) draftText.value += '\nReply to ' + replyTo;
       const emailLink = document.getElementById('mail-draft');
       if (email) {
-        emailLink.href = 'mailto:' + encodeURIComponent(email) + '?subject=Inquiry%20for%20Living%20Word&body=' + encodeURIComponent(draftText.value);
+        emailLink.href = 'mailto:' + email + '?subject=Inquiry%20for%20Living%20Word&body=' + encodeURIComponent(draftText.value);
         emailLink.hidden = false;
       }
       draft.hidden = false;

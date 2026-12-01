@@ -26,3 +26,25 @@ A single-file church website for Greater Lagro, Quezon City. Double-click `index
 2. Put it in `assets/media/welcome.mp4` alongside the existing media README. On GitHub, open the `assets/media` folder, choose **Add file → Upload files**, upload the MP4, and commit.
 3. Set the `video` value in the settings to `assets/media/welcome.mp4`. An HTTPS URL to a playable MP4 works too. A Facebook post link opens a page and cannot be used as an MP4 source.
 4. Save and preview. The clip plays muted behind the welcome text and includes a pause button. The embedded still appears while the clip loads or if playback fails. Visitors with reduced-motion or supported data-saving preferences can choose to start the clip themselves.
+
+## Publish for free on GitHub Pages
+
+A public repository on GitHub Free includes GitHub Pages. The default github.io address is free. These instructions use a project repository named `living-word-baptist-church`.
+
+1. Sign in to GitHub. Open the church repository. If you are starting from the HTML download alone, choose **New repository**, enter `living-word-baptist-church`, select **Public**, and create it.
+2. Check that `index.html` is at the top of the `main` branch. If starting with an empty repository, select **uploading an existing file**, upload `index.html`, and choose **Commit changes**. The optional media folder is only needed for extra assets.
+3. Open the repository’s **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**.
+4. Select **main**, choose **/(root)** for the folder, then click **Save**.
+5. Open **Actions** to check the Pages deployment. When it finishes, go back to **Settings → Pages** and choose **Visit site**. For this repository, use the URL GitHub displays.
+6. Open the published page on your phone. Test the hamburger menu, both welcome buttons, map destination, Facebook link, visitor FAQs, and a message draft before sharing the address with the congregation.
+
+## Update text after launch
+
+1. On GitHub, open `index.html` on `main` and click the pencil icon (**Edit this file**).
+2. Search for **CHURCH SETTINGS** to update details, or search for the current text of the section you want to edit. Use **Preview changes** or the diff to review your edit where available.
+3. Click **Commit changes**, enter a specific message such as `content: update Sunday School time`, and commit to `main`. GitHub Pages publishes the update from the same branch. Refresh the live site after the deployment completes.
+
+### Official references
+
+- [About GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages)
+- [Configure a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)

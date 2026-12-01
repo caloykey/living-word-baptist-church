@@ -120,12 +120,13 @@
   </div></header>
   <main id="main">
     <section id="home" class="hero" aria-labelledby="hero-title">
+      <video muted playsinline loop preload="none" aria-hidden="true" hidden></video>
       <div class="wrap hero-inner">
         <div class="eyebrow">Living Word Baptist Church</div>
         <h1 id="hero-title">Rooted in Scripture.<br><em>Growing in Grace.</em></h1>
         <p class="intro">Join us in Greater Lagro for worship, prayer, and fellowship. Whether it’s your first Sunday or your fiftieth, there’s a place for you here.</p>
         <div class="actions"><a class="button gold" href="#visit"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Plan a Visit</a><a class="button outline" href="#services"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Service Times</a></div>
-        <div class="hero-bottom"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Greater Lagro, Quezon City</div>
+        <div class="hero-bottom"><button type="button" id="video-toggle" class="video-toggle" hidden>Play background video</button><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Greater Lagro, Quezon City</div>
       </div>
     </section>
     <section class="section" id="services"><div class="wrap">
@@ -276,6 +277,27 @@
       }
     });
 
+    // The poster stays visible until a configured video actually starts playing.
+    const clip = configured('video');
+    if (clip) {
+      const video = document.querySelector('.hero video');
+      const button = document.getElementById('video-toggle');
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      button.hidden = false;
+      function playClip() {
+        if (!video.getAttribute('src')) video.src = clip;
+        video.play().catch(() => { video.hidden = true; });
+      }
+      video.addEventListener('playing', () => {
+        video.hidden = false;
+        button.textContent = 'Pause background video';
+      });
+      video.addEventListener('pause', () => { button.textContent = 'Play background video'; });
+      video.addEventListener('error', () => { video.hidden = true; button.hidden = true; });
+      button.addEventListener('click', () => video.paused ? playClip() : video.pause());
+      motion.addEventListener('change', () => { if (motion.matches) video.pause(); });
+      if (!motion.matches && !navigator.connection?.saveData) playClip();
+    }
   </script>
 </body>
 </html>

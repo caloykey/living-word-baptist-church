@@ -7,6 +7,28 @@
   <meta name="description" content="Visit Living Word Baptist Church in Greater Lagro, Quezon City. Find service information, meet our ministries, and plan your first Sunday.">
   <title>Living Word Baptist Church · Greater Lagro</title>
 
+  <!-- [PLACEHOLDER] Address: confirm or replace the supplied street address below.
+       CHURCH SETTINGS. Edit the values inside the quotes. Leave unknown fields
+       starting with [PLACEHOLDER] and the page will show visitor-friendly text.
+       The address comes from the supplied banner. Confirm it before public launch. -->
+  <script type="application/json" id="church-settings">
+  {
+    "address": "Blk 51 Lot 1, Pantomina Mayor St., Greater Lagro, Novaliches, Quezon City",
+    "mapsPin": "[PLACEHOLDER] Verified Google Maps share URL, optional",
+    "worship": "[PLACEHOLDER] In-person Sunday worship time",
+    "school": "[PLACEHOLDER] Sunday School time",
+    "prayer": "[PLACEHOLDER] Midweek prayer day and time",
+    "pastor": "[PLACEHOLDER] Pastor’s full name",
+    "history": "[PLACEHOLDER] A short, verified account of the church’s beginnings",
+    "missions": "[PLACEHOLDER] Names and locations of missionary churches",
+    "phone": "[PLACEHOLDER] Public church phone number with country code",
+    "email": "[PLACEHOLDER] Public church email address",
+    "attire": "[PLACEHOLDER] Church guidance on dress",
+    "parking": "[PLACEHOLDER] Parking location and accessible entrance",
+    "kids": "[PLACEHOLDER] Children’s classes, ages, and check-in instructions",
+    "video": "[PLACEHOLDER] Optional direct MP4 URL or assets/media/welcome.mp4"
+  }
+  </script>
   <style>
     :root{--paper:#fbf9f3;--white:#fffefa;--ink:#243931;--muted:#52605a;--gold:#d7b477;--line:#d9dbce;--pale:#e9ecdf;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',sans-serif}
     *{box-sizing:border-box}
@@ -43,6 +65,18 @@
     .intro{max-width:490px;font-size:1.05rem;line-height:1.65;color:#f1efe8}.actions{gap:.75rem;margin-top:1.65rem;flex-wrap:wrap}
     .hero-bottom{position:absolute;bottom:1.2rem;right:0;display:flex;gap:.65rem;align-items:center;color:#fff7e7;font-size:.8rem;text-shadow:0 1px 4px #181a13}
     .hero-bottom .icon{width:16px;height:16px}.video-toggle{border:1px solid #aaa899;color:white;background:#24352ddb;border-radius:4px;padding:.4rem .7rem}
+    .section{padding:clamp(3.7rem,6vw,6.5rem) 0}.section .eyebrow{margin-bottom:.7rem}
+    .sectionhead{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:2rem}
+    .sectionhead p{max-width:315px;color:var(--muted);margin-bottom:.15rem}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:1.55rem;display:flex;align-items:flex-start;flex-direction:column}
+    .iconbox{display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:var(--pale);color:#4b6349;margin-bottom:1.05rem}.iconbox .icon{width:24px;height:24px}
+    .card .time{font-weight:600;color:#54654c;font-size:.91rem;margin-top:.45rem}.card p,.info p,.min-card p{color:var(--muted)}
+    .card p{font-size:.97rem;margin-top:.65rem}
+    .location{border-block:1px solid var(--line);margin-top:1.4rem;padding:1rem .15rem;gap:1rem}.location address{font-style:normal;flex:1;font-size:.96rem}.visit-link{gap:.45rem;font-weight:650;font-size:.9rem}
+    .stream{margin-top:1rem;font-size:.9rem;color:var(--muted)}
+    footer{background:#20342d;color:#efeee4;padding:2.3rem 0 1.25rem}.footrow{justify-content:space-between;gap:2rem;flex-wrap:wrap}
+    .foot-schedule{display:grid;gap:.15rem;font-size:.87rem;color:#e1e4d9}.fine{margin-top:1.6rem;padding-top:1rem;border-top:1px solid #546258;color:#e1e4d9;font-size:.82rem}
     @media(max-width:900px){.bar{gap:.65rem}.links{gap:.85rem}.links a{font-size:.88rem}.head-visit{padding-inline:.85rem}.min-grid{grid-template-columns:1fr 1fr}.min-card:nth-child(3){border-left:0;padding-left:0}.min-card:nth-child(n+3){border-top:1px solid var(--line)}}
     @media(max-width:760px){.wrap{width:90%}.bar{height:auto;min-height:65px;flex-wrap:wrap}.brand{margin-block:.65rem}.seal{width:39px;height:39px}.wordmark{font-size:1.22rem}.head-visit{display:none}
       .links{order:3;width:100%;flex-wrap:wrap;padding:.5rem 0 1rem}.js .nav-toggle{display:inline-flex}.js .links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);padding:.6rem 5%}.js .links.shown{display:grid}.links a{padding:.45rem 0;font-size:1rem}
@@ -67,7 +101,7 @@
   <header><div class="wrap bar">
     <a class="brand" href="#home" aria-label="Living Word Baptist Church home"><span class="seal"></span><span class="wordmark">Living Word<small>Baptist Church</small></span></a>
     <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg></button>
-    <nav class="links" id="navigation" aria-label="Main navigation"><a href="#home">Home</a></nav>
+    <nav class="links" id="navigation" aria-label="Main navigation"><a href="#home">Home</a><a href="#services">Services</a></nav>
     
   </div></header>
   <main id="main">
@@ -76,13 +110,47 @@
         <div class="eyebrow">Living Word Baptist Church</div>
         <h1 id="hero-title">Rooted in Scripture.<br><em>Growing in Grace.</em></h1>
         <p class="intro">Join us in Greater Lagro for worship, prayer, and fellowship. Whether it’s your first Sunday or your fiftieth, there’s a place for you here.</p>
-        <div class="actions"></div>
+        <div class="actions"><a class="button outline" href="#services"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Service Times</a></div>
         <div class="hero-bottom"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Greater Lagro, Quezon City</div>
       </div>
     </section>
+    <section class="section" id="services"><div class="wrap">
+      <div class="sectionhead"><div><div class="eyebrow">Worship with us</div><h2>Service Times &amp; Location</h2></div><p>Gather with us throughout the week for worship, Bible study, and prayer.</p></div>
+      <div class="cards">
+        <article class="card"><div class="iconbox"><svg class="icon" aria-hidden="true"><use href="#icon-sun"></use></svg></div><h3>Sunday Worship</h3><span class="time" data-field="worship">Sunday · Ask us for the time</span><p>Worship together through hymns, prayer, and the preaching of God’s Word.</p></article>
+        <article class="card"><div class="iconbox"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg></div><h3>Sunday School</h3><span class="time" data-field="school">Sunday · Ask us for the time</span><p>Open the Bible with others and bring your questions to the study.</p></article>
+        <article class="card"><div class="iconbox"><svg class="icon" aria-hidden="true"><use href="#icon-hands"></use></svg></div><h3>Midweek Prayer</h3><span class="time" data-field="prayer">Midweek · Ask us for the schedule</span><p>Bring a prayer request or join us in praying for our church and neighbors.</p></article>
+      </div>
+      <div class="location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg><address data-field="address">Blk 51 Lot 1, Pantomina Mayor St., Greater Lagro, Novaliches, Quezon City</address><a id="maps" class="visit-link" href="https://www.google.com/maps/search/?api=1&amp;query=Living+Word+Baptist+Church+Greater+Lagro">Open Google Maps <svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg></a></div>
+      <p class="stream">Joining online? <a href="https://www.facebook.com/lwbc.lagro">Check Facebook for the latest service announcements.</a></p>
+    </div></section>
   </main>
+  <footer><div class="wrap"><div class="footrow"><a class="brand" href="#home"><span class="seal"></span><span class="wordmark">Living Word<small>Baptist Church</small></span></a>
+    <div class="foot-schedule"><span>Sunday Worship · <span data-field="worship">Time on request</span></span><span>Sunday School · <span data-field="school">Time on request</span></span><span>Midweek Prayer · <span data-field="prayer">Schedule on request</span></span></div><a href="https://www.facebook.com/lwbc.lagro">Facebook</a></div>
+    <p class="fine">© <span id="year">2026</span> Living Word Baptist Church · Greater Lagro, Quezon City</p></div></footer>
   <script>
+    const settings = JSON.parse(document.getElementById('church-settings').textContent);
+    function configured(field) {
+      const value = settings[field]?.trim();
+      return value && !value.startsWith('[PLACEHOLDER]') ? value : '';
+    }
     document.documentElement.classList.add('js');
+    document.querySelectorAll('[data-field]').forEach(element => {
+      const field = element.dataset.field;
+      const value = configured(field);
+      if (!value) return;
+      element.textContent = field === 'pastor' ? 'Our pastor is ' + value + '.' : value;
+      element.hidden = false;
+    });
+    const address = configured('address');
+    const mapsPin = configured('mapsPin');
+    if (mapsPin.startsWith('https://')) {
+      document.getElementById('maps').href = mapsPin;
+    } else if (address) {
+      document.getElementById('maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+
     // Keep navigation operable by touch and keyboard.
     const menuButton = document.querySelector('.nav-toggle');
     const nav = document.getElementById('navigation');

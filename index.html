@@ -74,7 +74,10 @@
     .card .time{font-weight:600;color:#54654c;font-size:.91rem;margin-top:.45rem}.card p,.info p,.min-card p{color:var(--muted)}
     .card p{font-size:.97rem;margin-top:.65rem}
     .location{border-block:1px solid var(--line);margin-top:1.4rem;padding:1rem .15rem;gap:1rem}.location address{font-style:normal;flex:1;font-size:.96rem}.visit-link{gap:.45rem;font-weight:650;font-size:.9rem}
-    .stream{margin-top:1rem;font-size:.9rem;color:var(--muted)}
+    .watch-link{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.45rem .35rem;color:#fff7e7;font-weight:600}
+    .watch-link:hover{color:#eaca8e}
+    .stream{margin-top:1.4rem;padding:1.2rem 1.4rem;background:var(--pale);border-radius:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    .stream p{margin:.25rem 0 0;color:var(--muted)}
     .faith{background:#263c33;color:#f8f6eb}.faith .eyebrow{color:#d7c18e}
     .split{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,7vw,7rem)}
     .lead{font:1.35rem/1.55 var(--serif);margin-top:1.4rem}.faith p,.faith blockquote{color:#e2e6db}
@@ -125,7 +128,9 @@
         <div class="eyebrow">Living Word Baptist Church</div>
         <h1 id="hero-title">Rooted in Scripture.<br><em>Growing in Grace.</em></h1>
         <p class="intro">Join us in Greater Lagro for worship, prayer, and fellowship. Whether it’s your first Sunday or your fiftieth, there’s a place for you here.</p>
-        <div class="actions"><a class="button gold" href="#visit"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Plan a Visit</a><a class="button outline" href="#services"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Service Times</a></div>
+        <div class="actions"><a class="button gold" href="#visit"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Plan a Visit</a><a class="button outline" href="#services"><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg> Service Times</a>
+          <a class="watch-link" href="https://www.facebook.com/lwbc.lagro"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg>Join online</a>
+        </div>
         <div class="hero-bottom"><button type="button" id="video-toggle" class="video-toggle" hidden>Play background video</button><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg> Greater Lagro, Quezon City</div>
       </div>
     </section>
@@ -137,7 +142,10 @@
         <article class="card"><div class="iconbox"><svg class="icon" aria-hidden="true"><use href="#icon-hands"></use></svg></div><h3>Midweek Prayer</h3><span class="time" data-field="prayer">Midweek · Ask us for the schedule</span><p>Bring a prayer request or join us in praying for our church and neighbors.</p></article>
       </div>
       <div class="location"><svg class="icon" aria-hidden="true"><use href="#icon-pin"></use></svg><address data-field="address">Blk 51 Lot 1, Pantomina Mayor St., Greater Lagro, Novaliches, Quezon City</address><a id="maps" class="visit-link" href="https://www.google.com/maps/search/?api=1&amp;query=Living+Word+Baptist+Church+Greater+Lagro">Open Google Maps <svg class="icon" aria-hidden="true"><use href="#icon-map"></use></svg></a></div>
-      <p class="stream">Joining online? <a href="https://www.facebook.com/lwbc.lagro">Check Facebook for the latest service announcements.</a></p>
+      <aside class="stream" aria-labelledby="online-title">
+        <div><h3 id="online-title">Worship online</h3><p>Join our service on Facebook. You’ll find the broadcast and schedule updates on our church page.</p></div>
+        <a class="button dark" href="https://www.facebook.com/lwbc.lagro">Watch on Facebook</a>
+      </aside>
     </div></section>
     <section class="section faith" id="about"><div class="wrap split">
       <div><div class="eyebrow">About our church</div><h2>What we believe</h2><p class="lead">We’re a Baptist church in Greater Lagro. We gather around an open Bible and a shared faith in Jesus Christ.</p><blockquote>“But the word of the Lord endureth for ever.”<cite>1 Peter 1:25 · KJV</cite></blockquote></div>

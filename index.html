@@ -83,6 +83,7 @@
     details{border-bottom:1px solid var(--line)}summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;list-style:none;padding:1rem 0;font-weight:600}
     summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:1.35rem;font-weight:400}
     details[open]>summary:after{content:"−"}details p{margin:0 0 1.1rem;line-height:1.65}.faith details{border-color:#58685b}.faith summary{font-family:var(--serif);font-size:1.4rem;font-weight:400}
+    .min-grid{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}.min-card{padding:1.5rem 1.25rem;border-left:1px solid var(--line)}.min-card:first-child{border-left:0;padding-left:0}.min-card>.icon{color:#677751;width:28px;height:28px;margin-bottom:1rem}.min-card h3{margin-bottom:.65rem}
     footer{background:#20342d;color:#efeee4;padding:2.3rem 0 1.25rem}.footrow{justify-content:space-between;gap:2rem;flex-wrap:wrap}
     .foot-schedule{display:grid;gap:.15rem;font-size:.87rem;color:#e1e4d9}.fine{margin-top:1.6rem;padding-top:1rem;border-top:1px solid #546258;color:#e1e4d9;font-size:.82rem}
     @media(max-width:900px){.bar{gap:.65rem}.links{gap:.85rem}.links a{font-size:.88rem}.head-visit{padding-inline:.85rem}.min-grid{grid-template-columns:1fr 1fr}.min-card:nth-child(3){border-left:0;padding-left:0}.min-card:nth-child(n+3){border-top:1px solid var(--line)}}
@@ -109,7 +110,7 @@
   <header><div class="wrap bar">
     <a class="brand" href="#home" aria-label="Living Word Baptist Church home"><span class="seal"></span><span class="wordmark">Living Word<small>Baptist Church</small></span></a>
     <button class="nav-toggle" type="button" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg></button>
-    <nav class="links" id="navigation" aria-label="Main navigation"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a></nav>
+    <nav class="links" id="navigation" aria-label="Main navigation"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#ministries">Ministries</a></nav>
     
   </div></header>
   <main id="main">
@@ -137,6 +138,15 @@
       <div><details open><summary>Our faith</summary><p>The Bible is our authority for faith and life. We believe that salvation is God’s gift of grace, received through faith in Jesus Christ. Through believer’s baptism, we publicly confess that faith. Through fellowship, we learn to care for one another and serve our neighbors.</p></details>
       <details><summary>Our history</summary><p data-field="history">Our church seal bears the year 1986. We look forward to sharing the stories of the people who have worshiped and served here through the years.</p><p data-field="pastor" hidden></p></details>
       <details><summary>Our missionary churches</summary><p data-field="missions">Ask us about our missionary churches and how you can pray for the communities they serve.</p></details></div>
+    </div></section>
+    <section class="section" id="ministries"><div class="wrap">
+      <div class="sectionhead"><div><div class="eyebrow">Get involved</div><h2>Our ministries</h2></div><p>Interested in taking part? Get in touch and we’ll help you find a place to start.</p></div>
+      <div class="min-grid">
+        <article class="min-card"><svg class="icon" aria-hidden="true"><use href="#icon-music"></use></svg><h3>Church Orchestra</h3><p>Play an instrument? Ask about rehearsals and how to serve through music.</p></article>
+        <article class="min-card"><svg class="icon" aria-hidden="true"><use href="#icon-book"></use></svg><h3>Sunday School</h3><p>Explore Scripture with others, one passage and one conversation at a time.</p></article>
+        <article class="min-card"><svg class="icon" aria-hidden="true"><use href="#icon-people"></use></svg><h3>Fellowship</h3><p>Meet people in the congregation and find ways to encourage one another.</p></article>
+        <article class="min-card"><svg class="icon" aria-hidden="true"><use href="#icon-globe"></use></svg><h3>Missions</h3><p>Get to know our missionary churches and the prayer needs they share.</p></article>
+      </div>
     </div></section>
   </main>
   <footer><div class="wrap"><div class="footrow"><a class="brand" href="#home"><span class="seal"></span><span class="wordmark">Living Word<small>Baptist Church</small></span></a>

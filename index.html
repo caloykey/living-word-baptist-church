@@ -102,6 +102,7 @@
       .cards,.split{grid-template-columns:1fr}.card{padding:1.25rem}.location{align-items:flex-start;flex-wrap:wrap}.location address{flex-basis:70%}.location .visit-link{margin-left:2.3rem}
       .split{gap:2rem}.footrow{align-items:flex-start;gap:1.1rem;flex-direction:column}.formpair{grid-template-columns:1fr}
     }
+    @media(max-width:760px){html:not(.js) header{position:static}.js .links.shown{max-height:calc(100dvh - 65px);overflow-y:auto}}
     @media(max-width:440px){.min-grid{grid-template-columns:1fr}.min-card,.min-card:first-child{border:0;padding:1.2rem 0}.min-card+.min-card{border-top:1px solid var(--line)}.hero-inner{min-height:490px}.intro{font-size:1rem}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
   </style>
@@ -215,7 +216,14 @@
     }
     menuButton.addEventListener('click', () => setMenu(!nav.classList.contains('shown')));
     nav.addEventListener('click', event => {
-      if (event.target.closest('a')) setMenu(false);
+      const link = event.target.closest('a');
+      if (!link || !nav.classList.contains('shown')) return;
+      setMenu(false);
+      const destination = document.getElementById(link.hash.slice(1));
+      if (destination) {
+        destination.setAttribute('tabindex', '-1');
+        destination.focus({ preventScroll: true });
+      }
     });
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && nav.classList.contains('shown')) {
